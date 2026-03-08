@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a1a2e">
+<title>Riway — Linki i Kontakty</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: #0f0f1a;
+    min-height: 100vh;
+    padding-bottom: 40px;
+    color: #fff;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(160deg, #1a1a2e 0%, #16162a 100%);
+    padding: 48px 20px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255,183,0,0.15);
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,183,0,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .logo {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #FFB700;
+    margin-bottom: 10px;
+  }
+
+  .header-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .header-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    font-weight: 400;
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 28px 16px 0;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin: 28px 0 12px 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* ── CARD ── */
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.15s, background 0.15s;
+    cursor: pointer;
+  }
+
+  .card:active {
+    transform: scale(0.98);
+    background: rgba(255,255,255,0.07);
+  }
+
+  .card-icon {
+    width: 56px;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    border-radius: 0;
+  }
+
+  .card-body {
+    padding: 14px 14px 14px 0;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-arrow {
+    font-size: 14px;
+    color: rgba(255,255,255,0.2);
+    padding-right: 14px;
+    flex-shrink: 0;
+  }
+
+  /* accent colors for icon bg */
+  .acc-gold   { background: rgba(255,183,0,0.12); }
+  .acc-blue   { background: rgba(59,158,232,0.12); }
+  .acc-fb     { background: rgba(24,119,242,0.12); }
+  .acc-tg     { background: rgba(34,158,217,0.12); }
+  .acc-green  { background: rgba(46,204,113,0.12); }
+  .acc-red    { background: rgba(232,64,64,0.12); }
+  .acc-purple { background: rgba(123,79,232,0.12); }
+
+  /* contact cards (bigger) */
+  .card-contact .card-body {
+    padding: 16px 14px 16px 0;
+  }
+
+  .card-contact .card-title {
+    font-size: 14px;
+  }
+
+  .card-contact .card-contact-value {
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 5px;
+    line-height: 1.4;
+  }
+
+  .card-contact .card-desc {
+    white-space: normal;
+    font-size: 11.5px;
+    margin-top: 2px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 0 20px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 1px;
+  }
+
+  /* ── PULSE dot for live groups ── */
+  .live-dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #2ECC71;
+    margin-right: 5px;
+    animation: pulse 2s infinite;
+    vertical-align: middle;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">Riway · Team</div>
+  <div class="header-title">Linki &amp; Kontakty</div>
+  <div class="header-sub">Wszystko czego potrzebujesz w jednym miejscu</div>
+</div>
+
+<div class="content">
+
+  <!-- MATERIALY -->
+  <div class="section-label">📁 Materialy i narzedzia</div>
+
+  <a class="card" href="https://drive.google.com/drive/folders/1jgBvghDorhbkpY2gPmQ29RMkW8oySuCj" target="_blank">
+    <div class="card-icon acc-gold">📁</div>
+    <div class="card-body">
+      <div class="card-title">Dysk Google z materialami</div>
+      <div class="card-desc">Prezentacje, grafiki, dokumenty</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </a>
+
+  <a class="card" href="https://docs.google.com/spreadsheets/d/1sIPiWouGGZ0DF3GLBZCw_s6lTqjgNQBP/edit?usp=share_link" target="_blank">
+    <div class="card-icon acc-gold">📊</div>
+    <div class="card-body">
+      <div class="card-title">Arkusz szkolen i artykulow</div>
+      <div class="card-desc">Filmy, artykuly, materialy edukacyjne</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </a>
+
+  <a class="card" href="https://portal.riway.com/member/login.jsp?locale=en_US" target="_blank">
+    <div class="card-icon acc-blue">🔐</div>
+    <div class="card-body">
+      <div class="card-title">Portal Riway — logowanie</div>
+      <div class="card-desc">Konto, zamowienia, struktura</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </a>
+
+  <!-- GRUPY -->
+  <div class="section-label">👥 Grupy i spolecznosci</div>
+
+  <a class="card" href="https://fb.me/g/5hrDLBGIe/zxJ9nat7" target="_blank">
+    <div class="card-icon acc-fb">👥</div>
+    <div class="card-body">
+      <div class="card-title">Facebook — Do it with love</div>
+      <div class="card-desc">Prezentacje, swiadectwa — dodaj klientow</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </a>
+
+  <a class="card" href="https://www.facebook.com/share/Rgicgp3tE3XrDfPw/?mibextid=K35XfP" target="_blank">
+    <div class="card-icon acc-fb">🎓</div>
+    <div class="card-body">
+      <div class="card-title">Akademia Limitless 37</div>
+      <div class="card-desc">Biznes, rozwoj, sprzedaz — Daniel Konieczny</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </a>
+
+  <a class="card" href="https://t.me/c/2013631945/1375" target="_blank">
+    <div class="card-icon acc-tg">📢</div>
+    <div class="card-body">
+      <div class="card-title">Telegram — Informacyjna</div>
+      <div class="card-desc"><span class="live-dot"></span>PURTIER LIMITLESS37 — aktualnosci</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </a>
+
+  <a class="card" href="https://t.me/+3MtcK-ojrNxjZmQ5" target="_blank">
+    <div class="card-icon acc-tg">🌍</div>
+    <div class="card-body">
+      <div class="card-title">Telegram — Spotkania i rynek USA</div>
+      <div class="card-desc"><span class="live-dot"></span>Informacje o spotkaniach, USA</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </a>
+
+  <a class="card" href="https://t.me/+RNsRnC9XzNBmZjM0" target="_blank">
+    <div class="card-icon acc-tg">💬</div>
+    <div class="card-body">
+      <div class="card-title">Telegram — Purtier Pomoglo</div>
+      <div class="card-desc"><span class="live-dot"></span>Efekty i dzialanie produktu, swiadectwa</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </a>
+
+  <!-- KONTAKTY -->
+  <div class="section-label">📞 Wazne kontakty</div>
+
+  <a class="card card-contact" href="tel:+48512403030">
+    <div class="card-icon acc-green">👩</div>
+    <div class="card-body">
+      <div class="card-title">Gosia Denis — Czestochowa</div>
+      <div class="card-desc">Odbior produktu, eventy Zawiercie, konsultacje dr. Zelechowska, tematy od Ani i Irka</div>
+      <div class="card-contact-value" style="color:#2ECC71;">+48 512 403 030</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </a>
+
+  <a class="card card-contact" href="mailto:Riwaypoland01@gmail.com">
+    <div class="card-icon acc-red">✉️</div>
+    <div class="card-body">
+      <div class="card-title">Biuro RIWAY Polska</div>
+      <div class="card-desc">Logowanie, strona, zmiana danych i inne sprawy administracyjne</div>
+      <div class="card-contact-value" style="color:#E84040;">Riwaypoland01@gmail.com</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </a>
+
+</div>
+
+<div class="footer">
+  Riway · Materialy wewnetrzne · © 2026
+</div>
+
+</body>
+</html>
